@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { MusicPlayer } from './MusicPlayer';
-import { ShareButton } from './ShareButton';
 
 const NAV_LINKS = [
   { label: 'Invitation', href: '#invitation-message' },
@@ -40,9 +39,6 @@ export const Navbar: React.FC = () => {
         {/* Controls */}
         <div className="flex items-center gap-2 sm:gap-3">
           <MusicPlayer compact />
-          <div className="hidden sm:block">
-            <ShareButton variant="minimal" />
-          </div>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -70,9 +66,6 @@ export const Navbar: React.FC = () => {
               </a>
             ))}
           </nav>
-          <div className="pt-2">
-            <ShareButton variant="minimal" className="w-full justify-center py-2.5" />
-          </div>
         </div>
       )}
     </header>

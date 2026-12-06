@@ -6,7 +6,6 @@ import {
   BotanicalGarland,
   GoldDivider,
 } from './Ornaments';
-import { ShareButton } from './ShareButton';
 
 export const ClosingSection: React.FC = () => {
   return (
@@ -41,15 +40,11 @@ export const ClosingSection: React.FC = () => {
 
         <GoldDivider className="mb-8" />
 
-        <div className="mb-10">
+        <div className="mb-8">
           <p className="font-script text-3xl text-[#C5A46D] mb-1">With Love,</p>
           <p className="font-heading text-2xl sm:text-[1.7rem] font-semibold tracking-[0.05em] text-[#493A2A]">
             {EVENT_DETAILS.parentsNames}
           </p>
-        </div>
-
-        <div className="flex justify-center mb-10">
-          <ShareButton variant="outline" />
         </div>
 
         <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#777777] px-10">
