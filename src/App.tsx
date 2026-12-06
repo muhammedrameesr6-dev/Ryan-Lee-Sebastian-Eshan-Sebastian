@@ -3,7 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { InvitationMessageSection } from './components/InvitationMessageSection';
 import { CountdownSection } from './components/CountdownSection';
-import { ChurchCeremonySection, ReceptionSection } from './components/EventCards';
+import { EventLocationsSection } from './components/EventCards';
 import { RsvpSection } from './components/RsvpSection';
 import { ClosingSection } from './components/ClosingSection';
 
@@ -17,12 +17,10 @@ export function App() {
           <HeroSection />
           {/* 2. Invitation Message */}
           <InvitationMessageSection />
-          {/* 3. Event Date and Countdown */}
+          {/* 3. Event Date & Schedule */}
           <CountdownSection />
-          {/* 4. Church Ceremony */}
-          <ChurchCeremonySection />
-          {/* 5. Reception */}
-          <ReceptionSection />
+          {/* 4 & 5. Church Ceremony & Reception */}
+          <EventLocationsSection />
           {/* 6. RSVP */}
           <RsvpSection />
         </main>

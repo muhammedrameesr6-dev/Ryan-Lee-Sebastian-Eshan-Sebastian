@@ -5,7 +5,7 @@ import { ShareButton } from './ShareButton';
 
 const NAV_LINKS = [
   { label: 'Invitation', href: '#invitation-message' },
-  { label: 'Date', href: '#event-countdown' },
+  { label: 'Schedule', href: '#event-details' },
   { label: 'Ceremony', href: '#church-ceremony' },
   { label: 'Reception', href: '#reception' },
   { label: 'RSVP', href: '#rsvp' },
@@ -17,12 +17,12 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#D8C49D]/40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Monogram */}
+        {/* Brand Title */}
         <a
           href="#hero"
-          className="font-heading text-lg sm:text-xl font-semibold tracking-[0.18em] text-[#493A2A] hover:text-[#C5A46D] transition-colors whitespace-nowrap"
+          className="font-heading text-base sm:text-lg font-semibold tracking-[0.12em] text-[#493A2A] hover:text-[#C5A46D] transition-colors whitespace-nowrap"
         >
-          R <span className="text-[#C5A46D] font-script text-2xl mx-0.5">&amp;</span> E
+          Ryan &amp; Eshan
         </a>
 
         {/* Desktop Nav Links */}

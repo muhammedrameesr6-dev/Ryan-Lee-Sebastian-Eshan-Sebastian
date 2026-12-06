@@ -99,18 +99,13 @@ export const HeroSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Block 3: Invitation Message & CTA */}
+          {/* Block 3: CTA (Quote moved solely to Invitation section to avoid repetition) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25, ease: 'easeOut' }}
-            className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start text-center lg:text-left"
+            className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start text-center lg:text-left pt-1"
           >
-            <p className="text-[#493A2A]/85 text-[15px] sm:text-[1.05rem] leading-relaxed max-w-lg mx-auto lg:mx-0 mb-6 sm:mb-7 font-normal">
-              &ldquo;With grateful hearts and joyful spirits, we invite you to join us as we
-              celebrate a special day in the lives of our beloved children.&rdquo;
-            </p>
-
             <button
               type="button"
               onClick={handleOpenInvitation}
