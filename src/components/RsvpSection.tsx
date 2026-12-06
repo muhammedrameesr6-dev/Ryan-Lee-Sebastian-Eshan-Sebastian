@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, ExternalLink, Send } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventDetails';
-import { CornerBracket, GoldDivider } from './Ornaments';
+import { GoldDivider } from './Ornaments';
 
 type AttendanceOption = 'Joyfully Accept' | 'Regretfully Decline' | '';
 
@@ -125,13 +125,13 @@ export const RsvpSection: React.FC = () => {
   };
 
   return (
-    <section id="rsvp" className="bg-white py-20 sm:py-24 lg:py-28">
+    <section id="rsvp" className="bg-white py-14 sm:py-24 lg:py-28">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.75, ease: 'easeOut' }}
-        className="max-w-xl mx-auto px-5 sm:px-8"
+        className="max-w-xl mx-auto px-4 sm:px-8"
       >
         <div className="text-center mb-10">
           <p className="text-[11px] tracking-[0.28em] uppercase text-[#C5A46D] font-semibold mb-2">
@@ -146,15 +146,7 @@ export const RsvpSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="relative bg-white border border-[#C5A46D]/80 p-6 sm:p-10 luxury-card-shadow">
-          <div
-            className="pointer-events-none absolute inset-2 border border-[#D8C49D]/40"
-            aria-hidden="true"
-          />
-          <CornerBracket position="tl" className="pointer-events-none absolute top-2 left-2 w-4 h-4" />
-          <CornerBracket position="tr" className="pointer-events-none absolute top-2 right-2 w-4 h-4" />
-          <CornerBracket position="bl" className="pointer-events-none absolute bottom-2 left-2 w-4 h-4" />
-          <CornerBracket position="br" className="pointer-events-none absolute bottom-2 right-2 w-4 h-4" />
+        <div className="relative bg-white rounded-3xl border border-[#D8C49D]/80 p-6 sm:p-10 luxury-card-shadow">
           <div className="relative z-10">
           {submissionMode === 'backend' ? (
             <div className="text-center py-6 space-y-4">
@@ -254,7 +246,7 @@ export const RsvpSection: React.FC = () => {
                     if (errors.guestName) setErrors((prev) => ({ ...prev, guestName: undefined }));
                   }}
                   placeholder="Enter your full name"
-                  className="w-full bg-white border border-[#D8C49D] px-4 py-3 text-sm text-[#493A2A] placeholder:text-[#777777]/60 focus:outline-none focus:border-[#C5A46D] transition-colors"
+                  className="w-full bg-white border border-[#D8C49D] px-4 py-3 text-base sm:text-sm text-[#493A2A] placeholder:text-[#777777]/60 focus:outline-none focus:border-[#C5A46D] transition-colors rounded-lg"
                 />
                 {errors.guestName && (
                   <p role="alert" className="mt-1.5 text-xs text-red-700">
@@ -316,7 +308,7 @@ export const RsvpSection: React.FC = () => {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, guestCount: Number(e.target.value) }))
                   }
-                  className="w-full bg-white border border-[#D8C49D] px-4 py-3 text-sm text-[#493A2A] focus:outline-none focus:border-[#C5A46D] disabled:bg-[#FAFAFA] disabled:text-[#777777] transition-colors"
+                  className="w-full bg-white border border-[#D8C49D] px-4 py-3 text-base sm:text-sm text-[#493A2A] focus:outline-none focus:border-[#C5A46D] disabled:bg-[#FAFAFA] disabled:text-[#777777] transition-colors rounded-lg"
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
                     <option key={num} value={num}>
@@ -341,14 +333,14 @@ export const RsvpSection: React.FC = () => {
                   value={form.message}
                   onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                   placeholder="Share your blessings or a short note for Ryan & Eshan..."
-                  className="w-full bg-white border border-[#D8C49D] px-4 py-3 text-sm text-[#493A2A] placeholder:text-[#777777]/60 focus:outline-none focus:border-[#C5A46D] transition-colors resize-y"
+                  className="w-full bg-white border border-[#D8C49D] px-4 py-3 text-base sm:text-sm text-[#493A2A] placeholder:text-[#777777]/60 focus:outline-none focus:border-[#C5A46D] transition-colors resize-y rounded-lg"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-sm border border-[#C5A46D] bg-white px-8 py-4 text-xs font-semibold tracking-[0.22em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] cursor-pointer"
+                className="w-full rounded-full border border-[#C5A46D] bg-white px-8 py-4 text-xs font-semibold tracking-[0.22em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] cursor-pointer"
               >
                 {isSubmitting ? 'Preparing RSVP...' : 'Submit RSVP'}
               </button>

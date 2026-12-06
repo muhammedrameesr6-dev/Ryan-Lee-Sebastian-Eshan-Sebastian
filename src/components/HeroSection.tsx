@@ -3,12 +3,10 @@ import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventDetails';
 import {
-  BotanicalGarland,
-  CornerBracket,
+  BibleCandleChaliceCluster,
   GoldDivider,
-  GoldenChaliceOrnament,
   GoldOutlinedCrossCluster,
-  IhsMonstranceOrnament,
+  TopFoliageCanopy,
 } from './Ornaments';
 
 export const HeroSection: React.FC = () => {
@@ -22,149 +20,82 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative bg-white py-6 sm:py-10 lg:py-12 px-3 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative bg-white pt-16 pb-12 sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-24 overflow-hidden"
     >
-      {/* Luxury Letterpress Outer Frame */}
-      <div className="relative max-w-6xl mx-auto border border-[#D8C49D]/80 bg-white px-5 py-10 sm:px-12 sm:py-12 lg:px-20 lg:py-14 luxury-card-shadow">
-        {/* Inner Hairline Border */}
-        <div
-          className="pointer-events-none absolute inset-2.5 sm:inset-3.5 border border-[#C5A46D]/40"
-          aria-hidden="true"
-        />
+      {/* Airy Hanging Botanical Canopy & Golden Light Speckles */}
+      <TopFoliageCanopy className="pointer-events-none absolute top-0 left-0 w-full h-24 sm:h-40 lg:h-48" />
 
-        {/* Architectural Corner Brackets */}
-        <CornerBracket
-          position="tl"
-          className="pointer-events-none absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-6 h-6 sm:w-7 sm:h-7"
-        />
-        <CornerBracket
-          position="tr"
-          className="pointer-events-none absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7"
-        />
-        <CornerBracket
-          position="bl"
-          className="pointer-events-none absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 w-6 h-6 sm:w-7 sm:h-7"
-        />
-        <CornerBracket
-          position="br"
-          className="pointer-events-none absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-3.5 w-6 h-6 sm:w-7 sm:h-7"
-        />
-
-        {/* Botanical White Lily, Rose & Eucalyptus Garlands */}
-        <BotanicalGarland className="pointer-events-none absolute top-3 left-3 w-20 h-20 sm:w-28 sm:h-28 opacity-70" />
-        <BotanicalGarland
-          flip="x"
-          className="pointer-events-none absolute top-3 right-3 w-20 h-20 sm:w-28 sm:h-28 opacity-70"
-        />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 lg:gap-y-5 items-center">
-          {/* Block 1: Top Gold-Outlined Cross Cluster, Headings & Children's Names */}
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 sm:gap-y-8 lg:gap-x-12 lg:gap-y-5 items-center">
+          {/* Block 1: Headings & Children's Names */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
+            transition={{ duration: 0.85, ease: 'easeOut' }}
             className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end text-center lg:text-left"
           >
-            <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-[#C5A46D] font-semibold mb-2">
+            <p className="text-[11px] sm:text-sm tracking-[0.28em] uppercase text-[#C5A46D] font-semibold mb-1.5 sm:mb-2">
               You Are Invited
             </p>
 
-            {/* Reference-inspired Gold-Outlined White Cross over Floral Cluster */}
             <div className="flex justify-center lg:justify-start mb-1">
-              <GoldOutlinedCrossCluster className="w-28 h-24 sm:w-32 sm:h-28" />
+              <GoldOutlinedCrossCluster className="w-24 h-20 sm:w-32 sm:h-28" />
             </div>
 
-            <p className="font-script text-3xl sm:text-4xl text-[#C5A46D] leading-none mb-1">
+            <p className="font-script text-2xl sm:text-4xl text-[#C5A46D] leading-none mb-1">
               Celebrating the
             </p>
 
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[0.14em] uppercase text-[#493A2A] mb-4">
+            <h1 className="font-heading text-[1.7rem] sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[0.12em] uppercase text-[#493A2A] mb-3.5 sm:mb-4 leading-tight">
               {EVENT_DETAILS.occasionTitle}
             </h1>
 
-            <GoldDivider className="mb-5 lg:mx-0" />
+            <GoldDivider className="mb-4 sm:mb-5 lg:mx-0" />
 
             {/* Children's Names */}
-            <div className="space-y-1">
-              <p className="font-display text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold tracking-[0.06em] uppercase text-[#493A2A] leading-tight">
+            <div className="space-y-0.5 sm:space-y-1">
+              <p className="font-display text-[1.55rem] sm:text-4xl lg:text-[2.55rem] font-semibold tracking-[0.05em] uppercase text-[#493A2A] leading-tight">
                 {EVENT_DETAILS.childrenNames.first}
               </p>
-              <p className="font-script text-3xl sm:text-4xl text-[#C5A46D] leading-none py-0.5">
+              <p className="font-script text-2xl sm:text-4xl text-[#C5A46D] leading-none py-0.5">
                 &amp;
               </p>
-              <p className="font-display text-3xl sm:text-4xl lg:text-[2.5rem] font-semibold tracking-[0.06em] uppercase text-[#493A2A] leading-tight">
+              <p className="font-display text-[1.55rem] sm:text-4xl lg:text-[2.55rem] font-semibold tracking-[0.05em] uppercase text-[#493A2A] leading-tight">
                 {EVENT_DETAILS.childrenNames.second}
               </p>
             </div>
 
-            {/* Crisp Date Pill */}
-            <div className="mt-5 inline-flex items-center gap-2.5 border border-[#D8C49D] bg-[#FAFAFA] px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#493A2A]">
+            <div className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full border border-[#D8C49D]/80 bg-[#FAFAFA] px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#493A2A]">
               <span>26 Dec 2026</span>
               <span className="text-[#C5A46D]">&bull;</span>
               <span>4:30 PM</span>
             </div>
           </motion.div>
 
-          {/* Block 2: Original Photograph flanked at bottom by Golden Chalice & IHS Monstrance */}
+          {/* Block 2: Original Photograph with Soft Museum Mat & Bible/Candle/Chalice */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: 'easeOut' }}
-            className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 flex justify-center"
+            className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 flex flex-col items-center"
           >
-            <div className="relative w-full max-w-[380px] sm:max-w-[420px] lg:max-w-[435px]">
-              {/* Subtle Double Matte Gold Arch Crown */}
-              <svg
-                viewBox="0 0 320 44"
-                fill="none"
-                className="w-4/5 mx-auto block -mb-[1px]"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 44C45 14 98 4 160 4C222 4 275 14 300 44"
-                  stroke="#C5A46D"
-                  strokeWidth="1.4"
-                />
-                <path
-                  d="M34 44C57 20 104 11 160 11C216 11 263 20 286 44"
-                  stroke="#D8C49D"
-                  strokeWidth="1"
-                />
-                <path d="M160 16V28M154 22H166" stroke="#C5A46D" strokeWidth="1.3" strokeLinecap="round" />
-              </svg>
-
-              {/* Triple-layered museum mat rectangular frame */}
-              <div className="relative bg-white p-3 sm:p-4 border border-[#C5A46D] luxury-frame-shadow">
-                <CornerBracket
-                  position="tl"
-                  className="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4"
-                />
-                <CornerBracket
-                  position="tr"
-                  className="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4"
-                />
-                <CornerBracket
-                  position="bl"
-                  className="pointer-events-none absolute bottom-1.5 left-1.5 w-4 h-4"
-                />
-                <CornerBracket
-                  position="br"
-                  className="pointer-events-none absolute bottom-1.5 right-1.5 w-4 h-4"
-                />
-
-                <div className="border border-[#D8C49D]/80 p-1.5 bg-white">
+            <div className="relative w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[435px]">
+              {/* Soft pure-white & thin matte gold museum mat */}
+              <div className="bg-white p-2.5 sm:p-4 border border-[#C5A46D]/75 rounded-2xl luxury-frame-shadow">
+                <div className="border border-[#D8C49D]/60 p-1 sm:p-1.5 rounded-xl bg-white overflow-hidden">
                   <img
                     src={EVENT_DETAILS.heroPhoto}
                     alt="Ryan Lee Sebastian and Eshan Sebastian"
-                    className="w-full h-auto max-h-[540px] object-contain mx-auto block"
+                    className="w-full h-auto max-h-[410px] sm:max-h-[520px] object-contain mx-auto block rounded-lg"
                     loading="eager"
                   />
                 </div>
               </div>
 
-              {/* Reference-inspired Golden Chalice (bottom-left) & IHS Monstrance (bottom-right) */}
-              <GoldenChaliceOrnament className="pointer-events-none absolute -bottom-5 -left-4 sm:-left-9 w-20 h-24 sm:w-24 sm:h-28 drop-shadow-xs" />
-              <IhsMonstranceOrnament className="pointer-events-none absolute -bottom-5 -right-4 sm:-right-9 w-20 h-24 sm:w-24 sm:h-28 drop-shadow-xs" />
+              {/* Sacred Holy Bible, Rosary, Lit Candle & Chalice Cluster resting below frame */}
+              <div className="-mt-5 sm:-mt-6 relative z-10 flex justify-center">
+                <BibleCandleChaliceCluster className="w-48 h-32 sm:w-64 sm:h-40 drop-shadow-xs" />
+              </div>
             </div>
           </motion.div>
 
@@ -173,9 +104,9 @@ export const HeroSection: React.FC = () => {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25, ease: 'easeOut' }}
-            className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start text-center lg:text-left pt-2 sm:pt-0"
+            className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start text-center lg:text-left"
           >
-            <p className="text-[#493A2A]/85 text-base sm:text-[1.05rem] leading-relaxed max-w-lg mx-auto lg:mx-0 mb-7 font-normal">
+            <p className="text-[#493A2A]/85 text-[15px] sm:text-[1.05rem] leading-relaxed max-w-lg mx-auto lg:mx-0 mb-6 sm:mb-7 font-normal">
               &ldquo;With grateful hearts and joyful spirits, we invite you to join us as we
               celebrate a special day in the lives of our beloved children.&rdquo;
             </p>
@@ -183,7 +114,7 @@ export const HeroSection: React.FC = () => {
             <button
               type="button"
               onClick={handleOpenInvitation}
-              className="group inline-flex items-center justify-center gap-3 rounded-sm border border-[#C5A46D] bg-white px-8 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] cursor-pointer"
+              className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 rounded-full border border-[#C5A46D] bg-white px-8 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] cursor-pointer"
             >
               <span>Open Invitation</span>
               <ArrowDown

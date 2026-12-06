@@ -5,7 +5,6 @@ import { EVENT_DETAILS } from '../data/eventDetails';
 import {
   BotanicalGarland,
   ChurchLineIcon,
-  CornerBracket,
   GoldDivider,
   GoldenChaliceOrnament,
   IhsMonstranceOrnament,
@@ -35,44 +34,35 @@ const LocationCard: React.FC<LocationCardProps> = ({
   sacredAccents = false,
 }) => {
   return (
-    <section id={id} className={`relative ${bgClass} py-16 sm:py-20`}>
+    <section id={id} className={`relative ${bgClass} py-12 sm:py-20`}>
       <motion.div
         initial={{ opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.75, ease: 'easeOut' }}
-        className="max-w-xl mx-auto px-5 sm:px-8"
+        className="max-w-xl mx-auto px-4 sm:px-8"
       >
-        {/* Sanctuary Arch-Topped Luxury Card */}
-        <div className="relative bg-white border border-[#C5A46D] rounded-t-[160px] sm:rounded-t-[220px] pt-14 pb-10 px-7 sm:pt-16 sm:pb-12 sm:px-12 text-center luxury-card-shadow overflow-hidden">
+        {/* Soft Sanctuary Arch-Topped Card */}
+        <div className="relative bg-white border border-[#C5A46D]/75 rounded-t-[130px] sm:rounded-t-[220px] rounded-b-3xl pt-12 pb-9 px-5 sm:pt-16 sm:pb-12 sm:px-12 text-center luxury-card-shadow overflow-hidden">
           <div
-            className="pointer-events-none absolute inset-2.5 rounded-t-[152px] sm:rounded-t-[212px] border border-[#D8C49D]/65"
+            className="pointer-events-none absolute inset-2 sm:inset-2.5 rounded-t-[122px] sm:rounded-t-[212px] rounded-b-2xl border border-[#D8C49D]/55"
             aria-hidden="true"
-          />
-
-          <CornerBracket
-            position="bl"
-            className="pointer-events-none absolute bottom-2.5 left-2.5 w-5 h-5"
-          />
-          <CornerBracket
-            position="br"
-            className="pointer-events-none absolute bottom-2.5 right-2.5 w-5 h-5"
           />
 
           {sacredAccents ? (
             <>
-              <GoldenChaliceOrnament className="pointer-events-none absolute bottom-2 left-2 w-16 h-20 sm:w-20 sm:h-24 opacity-80" />
-              <IhsMonstranceOrnament className="pointer-events-none absolute bottom-2 right-2 w-16 h-20 sm:w-20 sm:h-24 opacity-80" />
+              <GoldenChaliceOrnament className="pointer-events-none absolute bottom-1.5 left-1.5 w-14 h-16 sm:w-20 sm:h-24 opacity-70 sm:opacity-80" />
+              <IhsMonstranceOrnament className="pointer-events-none absolute bottom-1.5 right-1.5 w-14 h-16 sm:w-20 sm:h-24 opacity-70 sm:opacity-80" />
             </>
           ) : (
             <>
               <BotanicalGarland
                 flip="y"
-                className="pointer-events-none absolute bottom-2 left-2 w-20 h-20 sm:w-24 sm:h-24 opacity-60"
+                className="pointer-events-none absolute bottom-1.5 left-1.5 w-16 h-16 sm:w-24 sm:h-24 opacity-45 sm:opacity-55"
               />
               <BotanicalGarland
                 flip="xy"
-                className="pointer-events-none absolute bottom-2 right-2 w-20 h-20 sm:w-24 sm:h-24 opacity-60"
+                className="pointer-events-none absolute bottom-1.5 right-1.5 w-16 h-16 sm:w-24 sm:h-24 opacity-45 sm:opacity-55"
               />
             </>
           )}
@@ -110,7 +100,7 @@ const LocationCard: React.FC<LocationCardProps> = ({
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-[#C5A46D] bg-white px-7 py-3 text-xs font-semibold tracking-[0.2em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#C5A46D] bg-white px-7 py-3 text-xs font-semibold tracking-[0.2em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D]"
             >
               <span>Get Directions</span>
               <ExternalLink className="w-3.5 h-3.5 text-[#C5A46D]" aria-hidden="true" />
@@ -145,6 +135,6 @@ export const ReceptionSection: React.FC = () => (
     venue={EVENT_DETAILS.reception.venueFull}
     mapsUrl={EVENT_DETAILS.reception.mapsUrl}
     icon={<Home className="w-6 h-6 text-[#C5A46D] stroke-[1.7]" aria-hidden="true" />}
-    bgClass="bg-[#FAFAFA] border-y border-[#D8C49D]/30"
+    bgClass="bg-[#FAFAFA] border-y border-[#D8C49D]/25"
   />
 );
