@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 interface MusicPlayerProps {
@@ -6,8 +6,9 @@ interface MusicPlayerProps {
 }
 
 /**
- * Optional gentle instrumental background music toggle.
- * - Never autoplays without visitor interaction.
+ * Gentle instrumental background music with automatic playback.
+ * - Attempts to autoplay on load; if blocked by browser autoplay policy,
+ *   starts automatically on the visitor's first interaction anywhere on the page.
  * - Uses `/audio/celebration.mp3` when supplied by the owner.
  * - Falls back to a serene Web Audio API harp-like instrumental progression
  *   when no external audio file is present.
@@ -19,6 +20,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ compact = false }) => 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const schedulerRef = useRef<number | null>(null);
   const stepRef = useRef(0);
+  const userPausedRef = useRef(false);
 
   // Check once if owner-supplied audio file exists
   useEffect(() => {
@@ -37,22 +39,8 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ compact = false }) => 
     };
   }, []);
 
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (schedulerRef.current) {
-        window.clearInterval(schedulerRef.current);
-      }
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-        audioCtxRef.current.close().catch(() => {});
-      }
-    };
-  }, []);
-
-  const playGentleNote = (ctx: AudioContext, freq: number, duration = 2.4) => {
+  const playGentleNote = useCallback((ctx: AudioContext, freq: number, duration = 2.4) => {
+    if (ctx.state !== 'running') return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -69,22 +57,39 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ compact = false }) => 
 
     osc.start(now);
     osc.stop(now + duration + 0.05);
-  };
+  }, []);
 
-  const startSynthMusic = () => {
+  const stopSynthMusic = useCallback(() => {
+    if (schedulerRef.current !== null) {
+      window.clearInterval(schedulerRef.current);
+      schedulerRef.current = null;
+    }
+  }, []);
+
+  const startSynthMusic = useCallback(async (): Promise<boolean> => {
     const AudioContextClass =
-      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return false;
 
     if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
       audioCtxRef.current = new AudioContextClass();
     }
     const ctx = audioCtxRef.current;
     if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
+      try {
+        await ctx.resume();
+      } catch {
+        return false;
+      }
     }
 
-    // Serene C-major / A-minor hymn-like arpeggio frequencies (Hz)
+    if ((ctx.state as string) !== 'running') {
+      return false;
+    }
+
+    if (schedulerRef.current !== null) return true;
+
     const progression = [
       261.63, 329.63, 392.0, 523.25, // C4 E4 G4 C5
       220.0, 261.63, 329.63, 440.0,  // A3 C4 E4 A4
@@ -93,7 +98,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ compact = false }) => 
     ];
 
     const triggerNext = () => {
-      if (!audioCtxRef.current) return;
+      if (!audioCtxRef.current || audioCtxRef.current.state !== 'running') return;
       const freq = progression[stepRef.current % progression.length];
       playGentleNote(audioCtxRef.current, freq);
       stepRef.current += 1;
@@ -101,25 +106,11 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ compact = false }) => 
 
     triggerNext();
     schedulerRef.current = window.setInterval(triggerNext, 950);
-  };
+    return true;
+  }, [playGentleNote]);
 
-  const stopSynthMusic = () => {
-    if (schedulerRef.current) {
-      window.clearInterval(schedulerRef.current);
-      schedulerRef.current = null;
-    }
-  };
-
-  const togglePlay = async () => {
-    if (isPlaying) {
-      if (hasCustomAudio && audioRef.current) {
-        audioRef.current.pause();
-      } else {
-        stopSynthMusic();
-      }
-      setIsPlaying(false);
-      return;
-    }
+  const startPlayback = useCallback(async (): Promise<boolean> => {
+    if (userPausedRef.current) return false;
 
     if (hasCustomAudio) {
       if (!audioRef.current) {
@@ -131,14 +122,80 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ compact = false }) => 
       try {
         await audioRef.current.play();
         setIsPlaying(true);
-        return;
+        return true;
       } catch {
-        // Fallback to gentle instrumental synth if file playback fails
+        // Fallback or wait for interaction
       }
     }
 
-    startSynthMusic();
-    setIsPlaying(true);
+    const started = await startSynthMusic();
+    if (started) {
+      setIsPlaying(true);
+      return true;
+    }
+    return false;
+  }, [hasCustomAudio, startSynthMusic]);
+
+  // Attempt autoplay once audio availability is known, and unlock on first gesture if blocked
+  useEffect(() => {
+    if (hasCustomAudio === null) return;
+
+    let unlocked = false;
+    const tryStart = async () => {
+      if (unlocked || userPausedRef.current) return;
+      const ok = await startPlayback();
+      if (ok) {
+        unlocked = true;
+        removeUnlockListeners();
+      }
+    };
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener('pointerdown', tryStart);
+      window.removeEventListener('touchstart', tryStart);
+      window.removeEventListener('click', tryStart);
+      window.removeEventListener('keydown', tryStart);
+    };
+
+    tryStart();
+
+    window.addEventListener('pointerdown', tryStart, { passive: true });
+    window.addEventListener('touchstart', tryStart, { passive: true });
+    window.addEventListener('click', tryStart, { passive: true });
+    window.addEventListener('keydown', tryStart, { passive: true });
+
+    return () => {
+      removeUnlockListeners();
+    };
+  }, [hasCustomAudio, startPlayback]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      stopSynthMusic();
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
+        audioCtxRef.current.close().catch(() => {});
+      }
+    };
+  }, [stopSynthMusic]);
+
+  const togglePlay = async () => {
+    if (isPlaying) {
+      userPausedRef.current = true;
+      if (hasCustomAudio && audioRef.current) {
+        audioRef.current.pause();
+      } else {
+        stopSynthMusic();
+      }
+      setIsPlaying(false);
+      return;
+    }
+
+    userPausedRef.current = false;
+    await startPlayback();
   };
 
   return (
