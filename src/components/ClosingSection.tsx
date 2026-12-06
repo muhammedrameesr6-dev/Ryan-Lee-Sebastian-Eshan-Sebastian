@@ -1,30 +1,29 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { EVENT_DETAILS } from '../data/eventDetails';
-import { FloralCorner, GoldCross, GoldDivider } from './Ornaments';
+import {
+  GoldDivider,
+  GoldenChaliceOrnament,
+  GoldOutlinedCrossCluster,
+  IhsMonstranceOrnament,
+} from './Ornaments';
 import { ShareButton } from './ShareButton';
 
 export const ClosingSection: React.FC = () => {
   return (
-    <footer className="relative bg-white py-20 sm:py-24 border-t border-[#D8C49D]/35 overflow-hidden">
-      <FloralCorner
-        flip="y"
-        className="pointer-events-none absolute bottom-3 left-3 w-16 h-16 sm:w-24 sm:h-24 opacity-55"
-      />
-      <FloralCorner
-        flip="xy"
-        className="pointer-events-none absolute bottom-3 right-3 w-16 h-16 sm:w-24 sm:h-24 opacity-55"
-      />
+    <footer className="relative bg-white py-20 sm:py-24 border-t border-[#D8C49D]/45 overflow-hidden">
+      <GoldenChaliceOrnament className="pointer-events-none absolute bottom-3 left-3 w-20 h-24 sm:w-28 sm:h-32 opacity-75" />
+      <IhsMonstranceOrnament className="pointer-events-none absolute bottom-3 right-3 w-20 h-24 sm:w-28 sm:h-32 opacity-75" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="max-w-2xl mx-auto px-6 sm:px-8 text-center"
+        className="relative z-10 max-w-2xl mx-auto px-6 sm:px-8 text-center"
       >
-        <div className="flex justify-center mb-5">
-          <GoldCross className="w-6 h-8" />
+        <div className="flex justify-center mb-4">
+          <GoldOutlinedCrossCluster className="w-28 h-24" />
         </div>
 
         <h2 className="font-heading text-3xl sm:text-4xl font-semibold tracking-[0.06em] text-[#493A2A] mb-4">
@@ -48,8 +47,8 @@ export const ClosingSection: React.FC = () => {
           <ShareButton variant="outline" />
         </div>
 
-        <p className="text-[11px] tracking-[0.22em] uppercase text-[#777777]/80">
-          {EVENT_DETAILS.childrenNames.combined} &bull; 26 December 2026
+        <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#777777] px-10">
+          {EVENT_DETAILS.childrenNames.combined} &bull; Holy Communion &bull; 26 December 2026
         </p>
       </motion.div>
     </footer>

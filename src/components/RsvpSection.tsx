@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Copy, ExternalLink, Send } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventDetails';
-import { GoldDivider } from './Ornaments';
+import { CornerBracket, GoldDivider } from './Ornaments';
 
 type AttendanceOption = 'Joyfully Accept' | 'Regretfully Decline' | '';
 
@@ -146,7 +146,16 @@ export const RsvpSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-white border border-[#C5A46D]/70 p-6 sm:p-10 luxury-card-shadow">
+        <div className="relative bg-white border border-[#C5A46D]/80 p-6 sm:p-10 luxury-card-shadow">
+          <div
+            className="pointer-events-none absolute inset-2 border border-[#D8C49D]/40"
+            aria-hidden="true"
+          />
+          <CornerBracket position="tl" className="pointer-events-none absolute top-2 left-2 w-4 h-4" />
+          <CornerBracket position="tr" className="pointer-events-none absolute top-2 right-2 w-4 h-4" />
+          <CornerBracket position="bl" className="pointer-events-none absolute bottom-2 left-2 w-4 h-4" />
+          <CornerBracket position="br" className="pointer-events-none absolute bottom-2 right-2 w-4 h-4" />
+          <div className="relative z-10">
           {submissionMode === 'backend' ? (
             <div className="text-center py-6 space-y-4">
               <div className="w-12 h-12 rounded-full border border-[#C5A46D] flex items-center justify-center mx-auto">
@@ -345,6 +354,7 @@ export const RsvpSection: React.FC = () => {
               </button>
             </form>
           )}
+          </div>
         </div>
       </motion.div>
     </section>

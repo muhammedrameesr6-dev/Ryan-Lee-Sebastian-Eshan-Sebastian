@@ -2,7 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Clock, ExternalLink, Home, MapPin } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventDetails';
-import { ChurchLineIcon, FloralCorner, GoldDivider } from './Ornaments';
+import {
+  BotanicalGarland,
+  ChurchLineIcon,
+  CornerBracket,
+  GoldDivider,
+  GoldenChaliceOrnament,
+  IhsMonstranceOrnament,
+} from './Ornaments';
 
 interface LocationCardProps {
   id: string;
@@ -13,6 +20,7 @@ interface LocationCardProps {
   mapsUrl: string;
   icon: React.ReactNode;
   bgClass?: string;
+  sacredAccents?: boolean;
 }
 
 const LocationCard: React.FC<LocationCardProps> = ({
@@ -24,6 +32,7 @@ const LocationCard: React.FC<LocationCardProps> = ({
   mapsUrl,
   icon,
   bgClass = 'bg-white',
+  sacredAccents = false,
 }) => {
   return (
     <section id={id} className={`relative ${bgClass} py-16 sm:py-20`}>
@@ -32,26 +41,48 @@ const LocationCard: React.FC<LocationCardProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.75, ease: 'easeOut' }}
-        className="max-w-2xl mx-auto px-5 sm:px-8"
+        className="max-w-xl mx-auto px-5 sm:px-8"
       >
-        <div className="relative bg-white border border-[#C5A46D] p-8 sm:p-12 text-center luxury-card-shadow">
-          {/* Subtle inner border */}
+        {/* Sanctuary Arch-Topped Luxury Card */}
+        <div className="relative bg-white border border-[#C5A46D] rounded-t-[160px] sm:rounded-t-[220px] pt-14 pb-10 px-7 sm:pt-16 sm:pb-12 sm:px-12 text-center luxury-card-shadow overflow-hidden">
           <div
-            className="pointer-events-none absolute inset-2.5 border border-[#D8C49D]/45"
+            className="pointer-events-none absolute inset-2.5 rounded-t-[152px] sm:rounded-t-[212px] border border-[#D8C49D]/65"
             aria-hidden="true"
           />
-          <FloralCorner className="pointer-events-none absolute top-3 left-3 w-12 h-12 opacity-45" />
-          <FloralCorner
-            flip="xy"
-            className="pointer-events-none absolute bottom-3 right-3 w-12 h-12 opacity-45"
+
+          <CornerBracket
+            position="bl"
+            className="pointer-events-none absolute bottom-2.5 left-2.5 w-5 h-5"
+          />
+          <CornerBracket
+            position="br"
+            className="pointer-events-none absolute bottom-2.5 right-2.5 w-5 h-5"
           />
 
+          {sacredAccents ? (
+            <>
+              <GoldenChaliceOrnament className="pointer-events-none absolute bottom-2 left-2 w-16 h-20 sm:w-20 sm:h-24 opacity-80" />
+              <IhsMonstranceOrnament className="pointer-events-none absolute bottom-2 right-2 w-16 h-20 sm:w-20 sm:h-24 opacity-80" />
+            </>
+          ) : (
+            <>
+              <BotanicalGarland
+                flip="y"
+                className="pointer-events-none absolute bottom-2 left-2 w-20 h-20 sm:w-24 sm:h-24 opacity-60"
+              />
+              <BotanicalGarland
+                flip="xy"
+                className="pointer-events-none absolute bottom-2 right-2 w-20 h-20 sm:w-24 sm:h-24 opacity-60"
+              />
+            </>
+          )}
+
           <div className="relative z-10 flex flex-col items-center">
-            <div className="w-14 h-14 rounded-full border border-[#D8C49D]/70 bg-white flex items-center justify-center mb-5">
+            <div className="w-16 h-16 rounded-full border border-[#C5A46D] bg-white flex items-center justify-center mb-5 shadow-xs">
               {icon}
             </div>
 
-            <p className="text-[11px] tracking-[0.26em] uppercase text-[#C5A46D] font-semibold mb-2">
+            <p className="font-script text-2xl sm:text-3xl text-[#C5A46D] mb-1">
               {eyebrow}
             </p>
 
@@ -99,8 +130,9 @@ export const ChurchCeremonySection: React.FC = () => (
     time={EVENT_DETAILS.church.time}
     venue={EVENT_DETAILS.church.venueFull}
     mapsUrl={EVENT_DETAILS.church.mapsUrl}
-    icon={<ChurchLineIcon className="w-7 h-7" />}
+    icon={<ChurchLineIcon className="w-8 h-8" />}
     bgClass="bg-white"
+    sacredAccents
   />
 );
 
@@ -112,7 +144,7 @@ export const ReceptionSection: React.FC = () => (
     time={EVENT_DETAILS.reception.time}
     venue={EVENT_DETAILS.reception.venueFull}
     mapsUrl={EVENT_DETAILS.reception.mapsUrl}
-    icon={<Home className="w-6 h-6 text-[#C5A46D] stroke-[1.5]" aria-hidden="true" />}
-    bgClass="bg-[#FAFAFA] border-y border-[#D8C49D]/25"
+    icon={<Home className="w-6 h-6 text-[#C5A46D] stroke-[1.7]" aria-hidden="true" />}
+    bgClass="bg-[#FAFAFA] border-y border-[#D8C49D]/30"
   />
 );
