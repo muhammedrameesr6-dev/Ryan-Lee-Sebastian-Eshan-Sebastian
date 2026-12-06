@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CalendarPlus, Clock } from 'lucide-react';
+import { CalendarPlus } from 'lucide-react';
 import { EVENT_DETAILS } from '../data/eventDetails';
-import { ChurchLineIcon, GoldDivider } from './Ornaments';
+import { GoldDivider } from './Ornaments';
 
 const GOOGLE_CALENDAR_URL =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
@@ -34,37 +34,6 @@ export const CountdownSection: React.FC = () => {
         </p>
 
         <GoldDivider className="mb-8" />
-
-        {/* Event Time & Venue Summary */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto mb-8">
-          <div className="bg-white rounded-2xl border border-[#D8C49D]/60 px-5 py-5 flex flex-col items-center luxury-card-shadow">
-            <div className="w-11 h-11 rounded-full border border-[#D8C49D] flex items-center justify-center mb-3">
-              <Clock className="w-5 h-5 text-[#C5A46D] stroke-[1.7]" aria-hidden="true" />
-            </div>
-            <p className="text-[11px] tracking-[0.22em] uppercase text-[#777777] font-semibold mb-1">
-              Time
-            </p>
-            <p className="font-heading text-xl font-semibold text-[#493A2A] tracking-[0.04em]">
-              {EVENT_DETAILS.church.time}
-            </p>
-            <p className="text-xs font-medium text-[#777777] mt-0.5">IST</p>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-[#D8C49D]/60 px-5 py-5 flex flex-col items-center luxury-card-shadow">
-            <div className="w-11 h-11 rounded-full border border-[#D8C49D] flex items-center justify-center mb-3">
-              <ChurchLineIcon className="w-6 h-6" />
-            </div>
-            <p className="text-[11px] tracking-[0.22em] uppercase text-[#777777] font-semibold mb-1">
-              Venue
-            </p>
-            <p className="font-heading text-xl font-semibold text-[#493A2A] tracking-[0.04em] uppercase">
-              {EVENT_DETAILS.church.venueName}
-            </p>
-            <p className="text-xs font-medium text-[#777777] mt-0.5">
-              {EVENT_DETAILS.church.venueLocation}
-            </p>
-          </div>
-        </div>
 
         <a
           href={GOOGLE_CALENDAR_URL}
