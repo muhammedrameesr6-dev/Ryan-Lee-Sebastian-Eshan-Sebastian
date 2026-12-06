@@ -4,7 +4,6 @@ import { HeroSection } from './components/HeroSection';
 import { InvitationMessageSection } from './components/InvitationMessageSection';
 import { CountdownSection } from './components/CountdownSection';
 import { EventLocationsSection } from './components/EventCards';
-import { RsvpSection } from './components/RsvpSection';
 import { ClosingSection } from './components/ClosingSection';
 
 export function App() {
@@ -21,10 +20,8 @@ export function App() {
           <CountdownSection />
           {/* 4 & 5. Church Ceremony & Reception */}
           <EventLocationsSection />
-          {/* 6. RSVP */}
-          <RsvpSection />
         </main>
-        {/* 7. Closing Message */}
+        {/* 6. Closing Message */}
         <ClosingSection />
       </div>
     </MotionConfig>

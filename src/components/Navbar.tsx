@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { label: 'Schedule', href: '#event-details' },
   { label: 'Ceremony', href: '#church-ceremony' },
   { label: 'Reception', href: '#reception' },
-  { label: 'RSVP', href: '#rsvp' },
 ];
 
 export const Navbar: React.FC = () => {
