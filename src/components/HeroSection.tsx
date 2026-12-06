@@ -111,7 +111,7 @@ export const HeroSection: React.FC = () => {
               onClick={handleOpenInvitation}
               className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 rounded-full border border-[#C5A46D] bg-white px-8 py-3.5 text-xs font-semibold tracking-[0.22em] uppercase text-[#493A2A] transition-all duration-300 hover:bg-[#FAFAFA] hover:border-[#493A2A] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] cursor-pointer"
             >
-              <span>Open Invitation</span>
+              <span>Scroll Down</span>
               <ArrowDown
                 className="w-3.5 h-3.5 text-[#C5A46D] transition-transform duration-300 group-hover:translate-y-0.5"
                 aria-hidden="true"

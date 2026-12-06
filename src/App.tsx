@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { useAutoScroll } from './hooks/useAutoScroll';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { InvitationMessageSection } from './components/InvitationMessageSection';
@@ -7,6 +8,8 @@ import { EventLocationsSection } from './components/EventCards';
 import { ClosingSection } from './components/ClosingSection';
 
 export function App() {
+  useAutoScroll({ speedPxPerSec: 36, inactivityDelayMs: 3000 });
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#493A2A] flex flex-col">
